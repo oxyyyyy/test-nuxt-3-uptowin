@@ -50,6 +50,8 @@ export function useUsersTable(users: Array<any>) {
 
     const nextSearch = typeof q.search === 'string' ? q.search : ''
     if (search.value !== nextSearch) search.value = nextSearch
+    // Ensure reload/URL-driven state applies immediately (debounce is for typing)
+    if (debouncedSearch.value !== nextSearch) debouncedSearch.value = nextSearch
 
     const nextRole = typeof q.role === 'string' && q.role.length ? q.role : null
     if (role.value !== nextRole) role.value = nextRole
